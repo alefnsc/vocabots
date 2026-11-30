@@ -66,7 +66,7 @@ O log de eventos já está salvo.
 14
 00:01:18,700 --> 00:01:24,700
 Na retomada, o motor relê o log
-e continua do ponto exato da falha.
+e refaz só o passo que falhou.
 
 15
 00:01:24,900 --> 00:01:30,900
