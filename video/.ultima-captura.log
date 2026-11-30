@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+{"app":10.002,"iniciar":27.602,"aprovacaoVisivel":42.012,"aprovar":59.602,"growthComecou":66.934,"falha":70.502,"retomar":78.703,"concluido":86.54,"recarregar":91.602,"baixar":117.001,"exportar":122.501,"arquitetura":127.001,"fim":146.202}
+  ✓  1 video/captura.spec.ts:49:1 › captura do vídeo da demo (2.7m)
+
+  1 passed (2.7m)
+/Users/ale.fonseca/Applications/hackbrasil-2026-11-30/vocabots/public/demo.mp4: 3.2 MB
+FIM

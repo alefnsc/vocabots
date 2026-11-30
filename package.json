@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "data": "node scripts/generate-data.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "video": "playwright test --config video/playwright.video.config.ts && node video/montar.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",

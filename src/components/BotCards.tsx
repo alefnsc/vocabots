@@ -66,7 +66,7 @@ export function BotCards({ controller }: { controller: RunController }) {
         <li><BotCard bot="growth" controller={controller} /></li>
       </ol>
       <p data-testid="aviso-armazenamento" className="mt-3 rounded-lg bg-soft px-3 py-2 text-xs leading-relaxed text-muted">
-        Nesta demo o log de eventos fica no seu navegador (IndexedDB). Recarregue a página no meio do fluxo: ele continua de onde parou.
+        Nesta demo o log de eventos fica no seu navegador (IndexedDB). Recarregue a página no meio do fluxo: nada se perde, e Retomar continua de onde parou.
       </p>
     </section>
   );
