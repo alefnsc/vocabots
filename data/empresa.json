@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "sintetico": true,
+    "semente": 20261130,
+    "aviso": "Empresa fictícia. Razão simplificado e inventado, só para a demonstração."
+  },
+  "nome": "Mercearia Jatobá",
+  "razaoSocial": "Mercearia Jatobá Comércio Digital Ltda. (empresa fictícia)",
+  "descricao": "mercearia de bairro com entregas pelo aplicativo próprio",
+  "cidade": "Campinas",
+  "uf": "SP",
+  "pessoas": 34,
+  "receitaMensal": 480000,
+  "centrosDeCusto": [
+    {
+      "id": "pessoal",
+      "nome": "Pessoal",
+      "orcamentoMensal": 190000,
+      "realizadoMensal": 165000
+    },
+    {
+      "id": "operacoes",
+      "nome": "Operações e entregas",
+      "orcamentoMensal": 150000,
+      "realizadoMensal": 146600
+    },
+    {
+      "id": "marketing",
+      "nome": "Marketing",
+      "orcamentoMensal": 36000,
+      "realizadoMensal": 33050
+    },
+    {
+      "id": "tecnologia",
+      "nome": "Tecnologia",
+      "orcamentoMensal": 42000,
+      "realizadoMensal": 37600
+    }
+  ],
+  "percentualEncargos": 0.36,
+  "notaEncargos": "Percentual ilustrativo para a demonstração. Não é cálculo trabalhista.",
+  "beneficios": [
+    {
+      "id": "vale-refeicao",
+      "nome": "Vale-refeição",
+      "valorMensal": 880
+    },
+    {
+      "id": "vale-transporte",
+      "nome": "Vale-transporte ou auxílio home office",
+      "valorMensal": 300
+    },
+    {
+      "id": "plano-saude",
+      "nome": "Plano de saúde",
+      "valorMensal": 520
+    }
+  ],
+  "paginaDeVagas": "https://jatoba.example/vagas"
+}

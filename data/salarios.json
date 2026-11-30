@@ -1,0 +1,673 @@
+{
+  "meta": {
+    "sintetico": true,
+    "semente": 20261130,
+    "geradoEm": "2026-11-30 (data fixa; o gerador não lê o relógio)",
+    "aviso": "Dados sintéticos gerados por scripts/generate-data.mjs. Não representam salários reais de mercado."
+  },
+  "ufs": [
+    {
+      "sigla": "AC",
+      "nome": "Acre",
+      "fator": 0.86
+    },
+    {
+      "sigla": "AL",
+      "nome": "Alagoas",
+      "fator": 0.86
+    },
+    {
+      "sigla": "AP",
+      "nome": "Amapá",
+      "fator": 0.87
+    },
+    {
+      "sigla": "AM",
+      "nome": "Amazonas",
+      "fator": 0.94
+    },
+    {
+      "sigla": "BA",
+      "nome": "Bahia",
+      "fator": 0.92
+    },
+    {
+      "sigla": "CE",
+      "nome": "Ceará",
+      "fator": 0.92
+    },
+    {
+      "sigla": "DF",
+      "nome": "Distrito Federal",
+      "fator": 1.12
+    },
+    {
+      "sigla": "ES",
+      "nome": "Espírito Santo",
+      "fator": 0.98
+    },
+    {
+      "sigla": "GO",
+      "nome": "Goiás",
+      "fator": 0.95
+    },
+    {
+      "sigla": "MA",
+      "nome": "Maranhão",
+      "fator": 0.86
+    },
+    {
+      "sigla": "MT",
+      "nome": "Mato Grosso",
+      "fator": 0.95
+    },
+    {
+      "sigla": "MS",
+      "nome": "Mato Grosso do Sul",
+      "fator": 0.94
+    },
+    {
+      "sigla": "MG",
+      "nome": "Minas Gerais",
+      "fator": 1
+    },
+    {
+      "sigla": "PA",
+      "nome": "Pará",
+      "fator": 0.9
+    },
+    {
+      "sigla": "PB",
+      "nome": "Paraíba",
+      "fator": 0.87
+    },
+    {
+      "sigla": "PR",
+      "nome": "Paraná",
+      "fator": 1.02
+    },
+    {
+      "sigla": "PE",
+      "nome": "Pernambuco",
+      "fator": 0.93
+    },
+    {
+      "sigla": "PI",
+      "nome": "Piauí",
+      "fator": 0.85
+    },
+    {
+      "sigla": "RJ",
+      "nome": "Rio de Janeiro",
+      "fator": 1.1
+    },
+    {
+      "sigla": "RN",
+      "nome": "Rio Grande do Norte",
+      "fator": 0.88
+    },
+    {
+      "sigla": "RS",
+      "nome": "Rio Grande do Sul",
+      "fator": 1.02
+    },
+    {
+      "sigla": "RO",
+      "nome": "Rondônia",
+      "fator": 0.89
+    },
+    {
+      "sigla": "RR",
+      "nome": "Roraima",
+      "fator": 0.87
+    },
+    {
+      "sigla": "SC",
+      "nome": "Santa Catarina",
+      "fator": 1.05
+    },
+    {
+      "sigla": "SP",
+      "nome": "São Paulo",
+      "fator": 1.15
+    },
+    {
+      "sigla": "SE",
+      "nome": "Sergipe",
+      "fator": 0.87
+    },
+    {
+      "sigla": "TO",
+      "nome": "Tocantins",
+      "fator": 0.88
+    }
+  ],
+  "cargos": [
+    {
+      "id": "dev-backend",
+      "nome": "Pessoa Desenvolvedora Back-end",
+      "aliases": [
+        "desenvolvedor back-end",
+        "desenvolvedora back-end",
+        "desenvolvedor backend",
+        "programador back-end",
+        "dev back-end",
+        "backend"
+      ],
+      "area": "tecnologia",
+      "base": {
+        "junior": {
+          "min": 4600,
+          "mediana": 5600,
+          "max": 6850,
+          "amostra": 203
+        },
+        "pleno": {
+          "min": 7400,
+          "mediana": 9000,
+          "max": 11000,
+          "amostra": 148
+        },
+        "senior": {
+          "min": 11000,
+          "mediana": 13400,
+          "max": 16350,
+          "amostra": 234
+        }
+      },
+      "demanda": "alta",
+      "notas": [
+        "Disputa forte por perfis de back-end; processos longos perdem gente."
+      ]
+    },
+    {
+      "id": "dev-frontend",
+      "nome": "Pessoa Desenvolvedora Front-end",
+      "aliases": [
+        "desenvolvedor front-end",
+        "desenvolvedora front-end",
+        "desenvolvedor frontend",
+        "programador front-end",
+        "dev front-end",
+        "frontend"
+      ],
+      "area": "tecnologia",
+      "base": {
+        "junior": {
+          "min": 4100,
+          "mediana": 5000,
+          "max": 6100,
+          "amostra": 205
+        },
+        "pleno": {
+          "min": 6700,
+          "mediana": 8150,
+          "max": 9950,
+          "amostra": 266
+        },
+        "senior": {
+          "min": 10000,
+          "mediana": 12200,
+          "max": 14900,
+          "amostra": 329
+        }
+      },
+      "demanda": "alta",
+      "notas": [
+        "Perfis de front-end respondem bem a vagas com faixa salarial visível."
+      ]
+    },
+    {
+      "id": "analista-dados",
+      "nome": "Analista de Dados",
+      "aliases": [
+        "analista de bi",
+        "analista de business intelligence",
+        "cientista de dados"
+      ],
+      "area": "tecnologia",
+      "base": {
+        "junior": {
+          "min": 3750,
+          "mediana": 4550,
+          "max": 5550,
+          "amostra": 133
+        },
+        "pleno": {
+          "min": 5850,
+          "mediana": 7150,
+          "max": 8700,
+          "amostra": 108
+        },
+        "senior": {
+          "min": 9000,
+          "mediana": 11000,
+          "max": 13400,
+          "amostra": 65
+        }
+      },
+      "demanda": "alta",
+      "notas": [
+        "Procura crescente; quem domina SQL e visualização recebe várias propostas."
+      ]
+    },
+    {
+      "id": "suporte-tecnico",
+      "nome": "Analista de Suporte Técnico",
+      "aliases": [
+        "suporte técnico",
+        "técnico de suporte",
+        "help desk",
+        "analista de suporte"
+      ],
+      "area": "tecnologia",
+      "base": {
+        "junior": {
+          "min": 1950,
+          "mediana": 2350,
+          "max": 2850,
+          "amostra": 310
+        },
+        "pleno": {
+          "min": 3150,
+          "mediana": 3850,
+          "max": 4700,
+          "amostra": 166
+        },
+        "senior": {
+          "min": 4650,
+          "mediana": 5700,
+          "max": 6950,
+          "amostra": 90
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Oferta equilibrada; turno e modelo de trabalho pesam na decisão."
+      ]
+    },
+    {
+      "id": "designer",
+      "nome": "Designer de Produto",
+      "aliases": [
+        "designer",
+        "designer ux",
+        "designer ui",
+        "ux designer",
+        "designer gráfico"
+      ],
+      "area": "criativo",
+      "base": {
+        "junior": {
+          "min": 3300,
+          "mediana": 4000,
+          "max": 4900,
+          "amostra": 302
+        },
+        "pleno": {
+          "min": 5200,
+          "mediana": 6350,
+          "max": 7750,
+          "amostra": 270
+        },
+        "senior": {
+          "min": 8100,
+          "mediana": 9900,
+          "max": 12100,
+          "amostra": 349
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Portfólio conta mais que tempo de casa; peça exemplos na triagem."
+      ]
+    },
+    {
+      "id": "analista-marketing",
+      "nome": "Analista de Marketing",
+      "aliases": [
+        "marketing",
+        "analista de marketing digital",
+        "social media",
+        "analista de growth"
+      ],
+      "area": "criativo",
+      "base": {
+        "junior": {
+          "min": 2500,
+          "mediana": 3050,
+          "max": 3700,
+          "amostra": 50
+        },
+        "pleno": {
+          "min": 4000,
+          "mediana": 4850,
+          "max": 5900,
+          "amostra": 67
+        },
+        "senior": {
+          "min": 5800,
+          "mediana": 7050,
+          "max": 8600,
+          "amostra": 124
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Muita oferta em nível júnior; pleno e sênior são mais raros."
+      ]
+    },
+    {
+      "id": "analista-financeiro",
+      "nome": "Analista Financeiro",
+      "aliases": [
+        "financeiro",
+        "analista de contas",
+        "analista de contas a pagar",
+        "analista contábil"
+      ],
+      "area": "administrativo",
+      "base": {
+        "junior": {
+          "min": 2600,
+          "mediana": 3200,
+          "max": 3900,
+          "amostra": 309
+        },
+        "pleno": {
+          "min": 4200,
+          "mediana": 5100,
+          "max": 6200,
+          "amostra": 357
+        },
+        "senior": {
+          "min": 6300,
+          "mediana": 7700,
+          "max": 9400,
+          "amostra": 267
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Mercado estável; fechamento mensal e conciliação são as habilidades mais pedidas."
+      ]
+    },
+    {
+      "id": "assistente-administrativo",
+      "nome": "Assistente Administrativo",
+      "aliases": [
+        "auxiliar administrativo",
+        "administrativo",
+        "assistente de escritório"
+      ],
+      "area": "administrativo",
+      "base": {
+        "junior": {
+          "min": 1350,
+          "mediana": 1650,
+          "max": 2000,
+          "amostra": 170
+        },
+        "pleno": {
+          "min": 2150,
+          "mediana": 2650,
+          "max": 3250,
+          "amostra": 216
+        },
+        "senior": {
+          "min": 3250,
+          "mediana": 3950,
+          "max": 4800,
+          "amostra": 220
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Muitas candidaturas por vaga; a triagem precisa de perguntas objetivas."
+      ]
+    },
+    {
+      "id": "analista-rh",
+      "nome": "Analista de Recursos Humanos",
+      "aliases": [
+        "analista de rh",
+        "recursos humanos",
+        "analista de pessoas",
+        "analista de gente e gestão"
+      ],
+      "area": "administrativo",
+      "base": {
+        "junior": {
+          "min": 2350,
+          "mediana": 2850,
+          "max": 3500,
+          "amostra": 45
+        },
+        "pleno": {
+          "min": 3850,
+          "mediana": 4700,
+          "max": 5750,
+          "amostra": 369
+        },
+        "senior": {
+          "min": 5650,
+          "mediana": 6900,
+          "max": 8400,
+          "amostra": 329
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Perfis generalistas são comuns; recrutamento técnico é o diferencial."
+      ]
+    },
+    {
+      "id": "analista-compras",
+      "nome": "Analista de Compras",
+      "aliases": [
+        "comprador",
+        "compradora",
+        "compras",
+        "analista de suprimentos"
+      ],
+      "area": "administrativo",
+      "base": {
+        "junior": {
+          "min": 2200,
+          "mediana": 2700,
+          "max": 3300,
+          "amostra": 77
+        },
+        "pleno": {
+          "min": 3550,
+          "mediana": 4300,
+          "max": 5250,
+          "amostra": 276
+        },
+        "senior": {
+          "min": 5300,
+          "mediana": 6450,
+          "max": 7850,
+          "amostra": 356
+        }
+      },
+      "demanda": "baixa",
+      "notas": [
+        "Poucas vagas abertas na região; candidaturas chegam devagar."
+      ]
+    },
+    {
+      "id": "vendas",
+      "nome": "Representante de Vendas",
+      "aliases": [
+        "vendedor",
+        "vendedora",
+        "executivo de vendas",
+        "executiva de vendas",
+        "consultor de vendas",
+        "vendas"
+      ],
+      "area": "comercial",
+      "base": {
+        "junior": {
+          "min": 2000,
+          "mediana": 2450,
+          "max": 3000,
+          "amostra": 169
+        },
+        "pleno": {
+          "min": 3200,
+          "mediana": 3900,
+          "max": 4750,
+          "amostra": 374
+        },
+        "senior": {
+          "min": 4750,
+          "mediana": 5800,
+          "max": 7100,
+          "amostra": 319
+        }
+      },
+      "demanda": "alta",
+      "notas": [
+        "Rotatividade alta; deixe claro como funciona a comissão."
+      ]
+    },
+    {
+      "id": "atendimento",
+      "nome": "Atendente de Suporte ao Cliente",
+      "aliases": [
+        "atendente",
+        "atendimento ao cliente",
+        "analista de atendimento",
+        "sac"
+      ],
+      "area": "comercial",
+      "base": {
+        "junior": {
+          "min": 1200,
+          "mediana": 1450,
+          "max": 1750,
+          "amostra": 306
+        },
+        "pleno": {
+          "min": 1950,
+          "mediana": 2350,
+          "max": 2850,
+          "amostra": 105
+        },
+        "senior": {
+          "min": 2850,
+          "mediana": 3450,
+          "max": 4200,
+          "amostra": 361
+        }
+      },
+      "demanda": "alta",
+      "notas": [
+        "Volume alto de candidaturas; escala e horário decidem a aceitação."
+      ]
+    },
+    {
+      "id": "logistica",
+      "nome": "Auxiliar de Logística",
+      "aliases": [
+        "logística",
+        "auxiliar de estoque",
+        "estoquista",
+        "auxiliar de expedição"
+      ],
+      "area": "operacoes",
+      "base": {
+        "junior": {
+          "min": 1150,
+          "mediana": 1400,
+          "max": 1700,
+          "amostra": 349
+        },
+        "pleno": {
+          "min": 1800,
+          "mediana": 2200,
+          "max": 2700,
+          "amostra": 296
+        },
+        "senior": {
+          "min": 2800,
+          "mediana": 3400,
+          "max": 4150,
+          "amostra": 80
+        }
+      },
+      "demanda": "media",
+      "notas": [
+        "Proximidade do local de trabalho pesa muito na permanência."
+      ]
+    },
+    {
+      "id": "entregas",
+      "nome": "Motorista de Entregas",
+      "aliases": [
+        "motorista",
+        "motorista entregador",
+        "entregador",
+        "entregadora",
+        "motoboy"
+      ],
+      "area": "operacoes",
+      "base": {
+        "junior": {
+          "min": 1400,
+          "mediana": 1700,
+          "max": 2050,
+          "amostra": 358
+        },
+        "pleno": {
+          "min": 2200,
+          "mediana": 2700,
+          "max": 3300,
+          "amostra": 185
+        },
+        "senior": {
+          "min": 3350,
+          "mediana": 4100,
+          "max": 5000,
+          "amostra": 127
+        }
+      },
+      "demanda": "alta",
+      "notas": [
+        "Disputa com aplicativos de entrega; benefícios fixos ajudam a reter."
+      ]
+    }
+  ],
+  "generico": {
+    "id": "generico",
+    "nome": "Perfil genérico",
+    "aliases": [],
+    "area": "administrativo",
+    "base": {
+      "junior": {
+        "min": 1800,
+        "mediana": 2200,
+        "max": 2700,
+        "amostra": 58
+      },
+      "pleno": {
+        "min": 2900,
+        "mediana": 3550,
+        "max": 4350,
+        "amostra": 319
+      },
+      "senior": {
+        "min": 4350,
+        "mediana": 5300,
+        "max": 6450,
+        "amostra": 80
+      }
+    },
+    "demanda": "media",
+    "notas": [
+      "Cargo fora do dataset: a faixa usa um perfil genérico e merece revisão humana."
+    ]
+  }
+}
