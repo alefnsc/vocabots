@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { calcularCustoMensal, createMockProvider, montarPacote, pacoteParaMarkdown, vagaSchema } from "@/bots";
+import { createRemoteProvider, descobrirModo } from "@/bots/remote-provider";
 import {
   IndexedDbStore,
   type LogStore,
@@ -103,6 +104,11 @@ export function useRun(provedor?: BotProvider): RunController {
       const armazenamento = typeof indexedDB === "undefined" ? new MemoryStore() : new IndexedDbStore();
       store.current = armazenamento;
       if (provedor) setModo(provedor.mode);
+      else if ((await descobrirModo()) === "anthropic" && !cancelado) {
+        // Há chave no servidor: os bots chamam o Claude por /api/bot, com o mock como reserva.
+        provider.current = createRemoteProvider();
+        setModo("anthropic");
+      }
       try {
         const atual = await armazenamento.getCurrent();
         if (atual) {

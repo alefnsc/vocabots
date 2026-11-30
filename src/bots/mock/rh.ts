@@ -1,4 +1,4 @@
-import type { BotInputs, RhOutput, Senioridade } from "@/lib/contracts";
+import type { BotInputs, Faixa, RhOutput, Senioridade } from "@/lib/contracts";
 import empresa from "../../../data/empresa.json";
 import { verificarLinguagem } from "../linguagem";
 import { MODELO_ROTULO, SENIORIDADE_ROTULO, brl } from "../texto";
@@ -145,7 +145,6 @@ export function rhMock({ vaga, faixaAprovada }: BotInputs["rh"]): RhOutput {
   const resumo = `A ${empresa.nome} é uma ${empresa.descricao}, com ${empresa.pessoas} pessoas no time. Procuramos alguém para ${modelo.missao}.`;
   const responsabilidades = modelo.responsabilidades;
   const requisitos = [...modelo.requisitos, REQUISITO_NIVEL[vaga.senioridade]];
-  const beneficios = empresa.beneficios.map((b) => `${b.nome} (${brl(b.valorMensal)} por mês)`);
   const faixaTexto = `${brl(faixaAprovada.min)} a ${brl(faixaAprovada.max)}`;
 
   const perguntas = [
@@ -158,6 +157,25 @@ export function rhMock({ vaga, faixaAprovada }: BotInputs["rh"]): RhOutput {
     "A partir de quando você poderia começar?",
   ];
 
+  return fecharRh({ titulo, resumo, responsabilidades, requisitos, perguntas }, faixaAprovada);
+}
+
+/** Parte "escrita" da saída do RH; o resto é derivado por regra. */
+export interface TextoRh {
+  titulo: string;
+  resumo: string;
+  responsabilidades: string[];
+  requisitos: string[];
+  perguntas: string[];
+}
+
+/**
+ * Fecha a saída do RH a partir do texto: benefícios e faixa vêm dos dados,
+ * o Markdown é montado aqui e a checagem de linguagem é sempre por regras.
+ */
+export function fecharRh({ titulo, resumo, responsabilidades, requisitos, perguntas }: TextoRh, faixaAprovada: Faixa): RhOutput {
+  const beneficios = empresa.beneficios.map((b) => `${b.nome} (${brl(b.valorMensal)} por mês)`);
+  const faixaTexto = `${brl(faixaAprovada.min)} a ${brl(faixaAprovada.max)}`;
   const lista = (itens: string[]) => itens.map((item) => `- ${item}`).join("\n");
   const descricaoMarkdown = [
     `# ${titulo}`,
