@@ -45,3 +45,4 @@ next-env.d.ts
 /playwright-report/
 /e2e/.saida/
 /video/.saida/
+/video/.ultima-captura.log

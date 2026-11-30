@@ -1,0 +1,5 @@
+video/.saida
+video/.ultima-captura.log
+test-results
+playwright-report
+e2e
