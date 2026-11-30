@@ -158,6 +158,7 @@ export type BotStatus =
   | "executando"
   | "aguardando-retry"
   | "interrompido"
+  | "falhou"
   | "concluido";
 
 export type RunStatus =
