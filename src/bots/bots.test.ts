@@ -13,6 +13,7 @@ import {
   executarMock,
   montarPacote,
   pacoteParaMarkdown,
+  SaidaInvalidaError,
   salarioMaximoParaTeto,
   validarSaida,
   vagaSchema,
@@ -238,6 +239,7 @@ describe("validarSaida recusa o que não cumpre o contrato", () => {
 
   it("RH com quatro perguntas", () => {
     expect(() => validarSaida("rh", { ...boas.rh, perguntas: boas.rh.perguntas.slice(0, 4) })).toThrow(/Saída inválida do bot rh/);
+    expect(() => validarSaida("rh", { ...boas.rh, perguntas: [] })).toThrow(SaidaInvalidaError);
   });
 
   it("Growth com texto acima do limite ou contagem errada", () => {

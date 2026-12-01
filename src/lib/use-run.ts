@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { calcularCustoMensal, createMockProvider, montarPacote, pacoteParaMarkdown, vagaSchema } from "@/bots";
 import { createRemoteProvider, descobrirModo } from "@/bots/remote-provider";
 import {
+  DEFAULT_RETRY_POLICY,
   IndexedDbStore,
   type LogStore,
   MemoryStore,
@@ -13,7 +14,14 @@ import {
   fold,
   parseLog,
 } from "@/engine";
-import { PASSOS, SINAL_APROVACAO, TASK_QUEUE, WORKFLOW_ABRIR_VAGA, criarWorkflowAbrirVaga } from "@/workflows/abrir-vaga";
+import {
+  ERROS_NAO_REPETIVEIS,
+  PASSOS,
+  SINAL_APROVACAO,
+  TASK_QUEUE,
+  WORKFLOW_ABRIR_VAGA,
+  criarWorkflowAbrirVaga,
+} from "@/workflows/abrir-vaga";
 import type { Aprovacao, BotOutputs, BotProvider, ModoProvedor, RunController, VagaInput } from "./contracts";
 import { aprovacaoDe, linhaDoTempo, resultadosDe, statusDaExecucao, vagaDe, visaoDosBots } from "./visao";
 
@@ -62,6 +70,7 @@ export function useRun(provedor?: BotProvider): RunController {
       workflow: criarWorkflowAbrirVaga(provider.current, () => esperar(pensarMs.current)),
       store: store.current!,
       taskQueue: TASK_QUEUE,
+      retryPolicy: { ...DEFAULT_RETRY_POLICY, nonRetryableErrorTypes: ERROS_NAO_REPETIVEIS },
     });
     novo.subscribe((evento) => {
       if (worker.current !== novo) return;

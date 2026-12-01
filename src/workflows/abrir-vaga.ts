@@ -10,6 +10,12 @@ export const PASSO_APROVACAO = "aprovacao";
 /** Ordem dos passos do workflow; os quatro bots são atividades, a aprovação é um sinal. */
 export const PASSOS = ["pesquisa", "financas", PASSO_APROVACAO, "rh", "growth"] as const;
 
+/**
+ * Erros determinísticos: entrada ou saída fora do schema não melhora com nova tentativa.
+ * Rede, servidor e queda do worker continuam com retry.
+ */
+export const ERROS_NAO_REPETIVEIS = ["SaidaInvalidaError", "ZodError"];
+
 const vagaDe = (ctx: StepContext): VagaInput => vagaSchema.parse(ctx.input);
 const saida = <K extends keyof BotOutputs>(ctx: StepContext, bot: K) => ctx.results[bot] as BotOutputs[K];
 

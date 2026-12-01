@@ -39,7 +39,7 @@ export function Header({ controller: c }: { controller: RunController }) {
             {c.status === "executando" && <span aria-hidden="true" className="pulso size-1.5 rounded-full bg-current" />}
             {STATUS[c.status].rotulo}
           </Selo>
-          <Selo data-testid="badge-modo">{c.modo === "mock" ? "modo demonstração" : "Claude ao vivo"}</Selo>
+          <Selo data-testid="badge-modo">{c.modo === "mock" ? "modo demonstração" : "Claude ao vivo · a IA pode errar"}</Selo>
           <Selo data-testid="badge-sinteticos">dados sintéticos</Selo>
         </div>
 

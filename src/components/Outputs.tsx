@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BOT_NOMES, type BotId, type RunController } from "@/lib/contracts";
+import { vereditoFinancas } from "@/lib/veredito";
 import { BOT_PAPEIS } from "./bot-colors";
 import { Avatar, Botao, Card, Selo, reais } from "./ui";
 
@@ -71,7 +72,9 @@ export function Outputs({ controller: c }: { controller: RunController }) {
         {financas && (
           <>
             <div className="flex flex-wrap items-center gap-2">
-              <Selo tom={financas.decisao === "aprovada" ? "ok" : "espera"}>Faixa {financas.decisao}</Selo>
+              <Selo tom={vereditoFinancas(financas).tom} data-testid="veredito-financas">
+                {vereditoFinancas(financas).rotulo}
+              </Selo>
               <Selo>conta ilustrativa</Selo>
             </div>
             <table className="w-full text-[13px]">
@@ -142,6 +145,11 @@ export function Outputs({ controller: c }: { controller: RunController }) {
       </Painel>
 
       <Painel bot="growth" pronto={!!growth}>
+        {growth && (
+          <p data-testid="aviso-rascunho" className="text-[13px] text-muted">
+            Rascunhos. Nada é publicado sozinho: publicar em cada canal é uma decisão sua.
+          </p>
+        )}
         {growth?.canais.map((canal) => (
           <div key={canal.id}>
             <div className="flex items-baseline justify-between gap-2">

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { RunController } from "@/lib/contracts";
+import { vereditoFinancas } from "@/lib/veredito";
 import { Botao, Card, Selo, reais } from "./ui";
 
 const campo = "mt-1 block min-h-10 w-full rounded-lg border border-line bg-card px-3 text-sm text-ink";
@@ -44,7 +45,9 @@ export function ApprovalCard({ controller: c }: { controller: RunController }) {
           <dd className="text-xs text-muted">mediana {reais(pesquisa.mediana)}</dd>
         </div>
         <div className="rounded-lg bg-soft p-3">
-          <dt className="text-xs font-medium text-muted">Finanças {financas.decisao === "aprovada" ? "aprovou" : "ajustou para"}</dt>
+          <dt className="text-xs font-medium text-muted">
+            Finanças: {vereditoFinancas(financas).rotulo.toLowerCase()} no teto, recomenda
+          </dt>
           <dd className="mt-0.5 font-semibold">
             {reais(financas.faixaRecomendada.min)} a {reais(financas.faixaRecomendada.max)}
           </dd>

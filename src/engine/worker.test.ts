@@ -121,6 +121,45 @@ describe("Worker: happy path", () => {
 });
 
 describe("Worker: retry with backoff", () => {
+  it("never retries an error whose name is in nonRetryableErrorTypes", async () => {
+    class SaidaInvalida extends Error {
+      name = "SaidaInvalida";
+    }
+    const { workflow, calls } = makeWorkflow({
+      a: async () => {
+        throw new SaidaInvalida("schema não confere");
+      },
+    });
+    const clock = fakeClock();
+    const engine = new Worker({
+      workflow,
+      store: new MemoryStore(),
+      clock,
+      retryPolicy: { maximumAttempts: 5, initialIntervalMs: 100, backoffCoefficient: 2, maximumIntervalMs: 1000, nonRetryableErrorTypes: ["SaidaInvalida"] },
+    });
+    await engine.start(RUN, { n: 1 });
+    await engine.run();
+
+    expect(calls.a).toHaveLength(1);
+    expect(clock.sleeps).toEqual([]);
+    expect(engine.state.status).toBe("failed");
+    expect(engine.history.at(-2)).toMatchObject({ type: "StepFailed", attempt: 1, willRetry: false, errorType: "SaidaInvalida" });
+  });
+
+  it("records the error type on retryable failures too", async () => {
+    let failures = 1;
+    const { workflow } = makeWorkflow({
+      a: async () => {
+        if (failures-- > 0) throw new TypeError("rede instável");
+        return { doubled: 2 };
+      },
+    });
+    const { engine } = makeEngine(workflow);
+    await engine.start(RUN, { n: 1 });
+    await engine.run();
+    expect(engine.history.find((e) => e.type === "StepFailed")).toMatchObject({ willRetry: true, errorType: "TypeError" });
+  });
+
   it("retries a failed step with exponential backoff and records each attempt", async () => {
     let failures = 2;
     const { workflow, calls } = makeWorkflow({

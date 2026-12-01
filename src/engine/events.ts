@@ -34,6 +34,8 @@ export const runEventBodySchema = z.discriminatedUnion("type", [
     type: z.literal("StepFailed"),
     ...step,
     error: z.string(),
+    /** Nome do erro (`error.name`), para a política de retry decidir. */
+    errorType: z.string().optional(),
     /** "interrupted": o worker morreu no meio do passo e o resultado se perdeu. */
     reason: z.enum(["error", "interrupted"]),
     willRetry: z.boolean(),

@@ -87,13 +87,18 @@ export const SCHEMAS_SAIDA = {
   growth: growthSchema,
 } satisfies Record<BotId, z.ZodType>;
 
+/** Saída de bot fora do contrato. Tentar de novo não resolve: o retry não repete este erro. */
+export class SaidaInvalidaError extends Error {
+  override name = "SaidaInvalidaError";
+}
+
 /** Valida a saída de um bot. Lança um erro legível se ela não cumprir o contrato. */
 export function validarSaida<K extends BotId>(bot: K, valor: unknown): BotOutputs[K] {
   const resultado = SCHEMAS_SAIDA[bot].safeParse(valor);
   if (!resultado.success) {
     const problema = resultado.error.issues[0];
     const onde = problema.path.length ? ` em "${problema.path.join(".")}"` : "";
-    throw new Error(`Saída inválida do bot ${bot}${onde}: ${problema.message}`);
+    throw new SaidaInvalidaError(`Saída inválida do bot ${bot}${onde}: ${problema.message}`);
   }
   return resultado.data as BotOutputs[K];
 }

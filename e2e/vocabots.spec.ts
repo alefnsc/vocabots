@@ -53,6 +53,7 @@ test("fluxo completo: formulário, quatro bots, aprovação humana e pacote fina
   await expect(bot(page, "rh")).toHaveAttribute("data-status", "ocioso");
   await expect(page.getByTestId("output-pesquisa")).toContainText("Analista Financeiro");
   await expect(page.getByTestId("output-financas")).toContainText("conta ilustrativa");
+  await expect(page.getByTestId("veredito-financas")).toHaveText("Cabe");
   await expect(page.getByTestId("marco-aprovacao")).toContainText("aguardando você");
 
   await page.getByTestId("btn-aprovar").click();
@@ -64,6 +65,7 @@ test("fluxo completo: formulário, quatro bots, aprovação humana e pacote fina
   await expect(page.getByTestId("output-growth")).toContainText("LinkedIn");
   await expect(page.getByTestId("output-growth")).toContainText("WhatsApp");
   await expect(page.getByTestId("output-growth")).toContainText("Post curto");
+  await expect(page.getByTestId("aviso-rascunho")).toContainText("Nada é publicado sozinho");
 
   // 16 eventos: início, 4 bots x 3, espera + sinal, fim.
   await expect(eventos(page)).toHaveCount(16);
@@ -77,6 +79,7 @@ test("fluxo completo: formulário, quatro bots, aprovação humana e pacote fina
 test("aprovação: ajustar a faixa muda o que RH e Growth publicam", async ({ page }) => {
   await ateAprovacao(page);
   await expect(page.getByTestId("faixa-max")).toHaveValue("9000");
+  await expect(page.getByTestId("veredito-financas")).toHaveText("Cabe com faixa ajustada");
   await expect(page.getByTestId("btn-ajustar")).toBeDisabled();
 
   await page.getByTestId("faixa-max").fill("12000");

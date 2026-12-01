@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createMockProvider } from "@/bots";
-import { MemoryStore, Worker } from "@/engine";
-import { PASSOS, SINAL_APROVACAO, criarWorkflowAbrirVaga } from "@/workflows/abrir-vaga";
+import { DEFAULT_RETRY_POLICY, MemoryStore, Worker } from "@/engine";
+import { ERROS_NAO_REPETIVEIS, PASSOS, SINAL_APROVACAO, criarWorkflowAbrirVaga } from "@/workflows/abrir-vaga";
 import type { VagaInput } from "./contracts";
 import { aprovacaoDe, linhaDoTempo, resultadosDe, statusDaExecucao, vagaDe, visaoDosBots } from "./visao";
 
@@ -32,10 +32,19 @@ describe('workflow "Abrir uma vaga" com os bots em modo demonstração', () => {
     expect(aprovacaoDe(worker.state)).toEqual({ decisao: "ajustar", faixa: { min: 8000, max: 8800 } });
   });
 
-  it("recusa um sinal de aprovação malformado e falha o passo de RH com erro legível", async () => {
-    const worker = await iniciar();
+  it("recusa um sinal de aprovação malformado: o RH falha de vez, sem novas tentativas", async () => {
+    const worker = new Worker({
+      workflow: criarWorkflowAbrirVaga(createMockProvider()),
+      store: new MemoryStore(),
+      clock,
+      retryPolicy: { ...DEFAULT_RETRY_POLICY, nonRetryableErrorTypes: ERROS_NAO_REPETIVEIS },
+    });
+    await worker.start("run-1", vaga);
+    await worker.run();
     await worker.signal(SINAL_APROVACAO, { decisao: "aprovar", faixa: { min: 9000, max: 100 } });
     expect(worker.state.status).toBe("failed");
+    expect(worker.state.steps.rh).toMatchObject({ status: "failed", attempt: 1 });
+    expect(worker.history.find((e) => e.type === "StepFailed")).toMatchObject({ errorType: "ZodError", willRetry: false });
   });
 
   it("traduz o histórico inteiro em uma linha do tempo em português", async () => {

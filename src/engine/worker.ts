@@ -14,6 +14,8 @@ export interface RetryPolicy {
   initialIntervalMs: number;
   backoffCoefficient: number;
   maximumIntervalMs: number;
+  /** Nomes de erro (`error.name`) que nunca são tentados de novo, como no Temporal. */
+  nonRetryableErrorTypes?: string[];
 }
 
 export const DEFAULT_RETRY_POLICY: RetryPolicy = {
@@ -247,11 +249,11 @@ export class Worker {
       signals: this._state.signals,
     };
 
-    let outcome: { ok: true; output: unknown } | { ok: false; error: string };
+    let outcome: { ok: true; output: unknown } | { ok: false; error: string; errorType: string };
     try {
       outcome = { ok: true, output: toJson(await step.run(ctx)) };
     } catch (error) {
-      outcome = { ok: false, error: message(error) };
+      outcome = { ok: false, error: message(error), errorType: error instanceof Error ? error.name : "Error" };
     }
     if (!live()) return; // o worker "morreu" durante a atividade: nada é gravado
 
@@ -259,11 +261,13 @@ export class Worker {
       await this.append([{ type: "StepCompleted", ...ref, output: outcome.output }]);
       return;
     }
-    const willRetry = attempt < this.retryPolicy.maximumAttempts;
+    const naoRepetir = this.retryPolicy.nonRetryableErrorTypes?.includes(outcome.errorType) ?? false;
+    const willRetry = !naoRepetir && attempt < this.retryPolicy.maximumAttempts;
     const failed: RunEventBody = {
       type: "StepFailed",
       ...ref,
       error: outcome.error,
+      errorType: outcome.errorType,
       reason: "error",
       willRetry,
       ...(willRetry ? { retryInMs: this.backoffMs(attempt) } : {}),
@@ -271,7 +275,15 @@ export class Worker {
     await this.append(
       willRetry
         ? [failed]
-        : [failed, { type: "RunFailed", error: `Passo "${step.id}" falhou após ${attempt} tentativas: ${outcome.error}` }],
+        : [
+            failed,
+            {
+              type: "RunFailed",
+              error: naoRepetir
+                ? `Passo "${step.id}" falhou com um erro que não se resolve tentando de novo: ${outcome.error}`
+                : `Passo "${step.id}" falhou após ${attempt} tentativas: ${outcome.error}`,
+            },
+          ],
     );
   }
 
